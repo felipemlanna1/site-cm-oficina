@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CM Oficina Mecânica | Trindade - Florianópolis/SC</title>
+    <meta name="description" content="Oficina mecânica de confiança na Trindade, Florianópolis. Preço justo, ferramental de ponta e serviço sem enrolação. Ligue: (48) 3233-1020.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #2563EB;
+            --blue-dark: #1D4ED8;
+            --blue-light: #EFF6FF;
+            --steel: #334155;
+            --dark: #0F172A;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-300: #CBD5E1;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+            --green: #10B981;
+            --yellow: #F59E0B;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        .nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 0.75rem 2rem; transition: all 0.3s; background: transparent; }
+        .nav.scrolled { background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--white); }
+        .nav-logo span { background: var(--blue); padding: 0.15rem 0.5rem; border-radius: 6px; margin-right: 0.25rem; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta { background: var(--blue) !important; color: var(--white) !important; padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 600; }
+        .nav-cta:hover { background: var(--blue-dark) !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: var(--white); }
+
+        /* HERO */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; }
+        .hero-bg { position: absolute; inset: 0; }
+        .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(15,23,42,0.9) 0%, rgba(37,99,235,0.5) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 4rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+        .hero-text .tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.4); padding: 0.4rem 1rem; border-radius: 50px; color: var(--white); font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .hero-text .tag .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero h1 { font-size: 3.2rem; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero h1 span { background: linear-gradient(90deg, var(--blue), #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; max-width: 500px; }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-blue { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--blue); color: var(--white); padding: 0.9rem 1.8rem; border-radius: 10px; font-weight: 600; transition: all 0.3s; }
+        .btn-blue:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.3); }
+        .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--white); padding: 0.9rem 1.8rem; border-radius: 10px; font-weight: 600; border: 1.5px solid rgba(255,255,255,0.3); transition: all 0.3s; }
+        .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+        .hero-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 2rem; }
+        .hero-card h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .hero-card-stat { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .hero-card-stat:last-child { border-bottom: none; }
+        .hero-card-stat .label { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+        .hero-card-stat .value { color: var(--white); font-weight: 700; }
+        .hero-card-stat .value.highlight { color: var(--yellow); }
+
+        /* SERVICOS */
+        .servicos { padding: 6rem 2rem; background: var(--white); }
+        .servicos-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag { display: inline-block; background: var(--blue-light); color: var(--blue); font-weight: 600; font-size: 0.8rem; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1rem; }
+        .section-header p { color: var(--gray-500); max-width: 600px; margin: 0 auto; }
+        .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .sv-card { background: var(--gray-50); border-radius: 16px; overflow: hidden; transition: all 0.3s; border: 1px solid transparent; }
+        .sv-card:hover { border-color: var(--blue); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(37,99,235,0.1); }
+        .sv-card img { width: 100%; height: 200px; object-fit: cover; }
+        .sv-card-body { padding: 1.5rem; }
+        .sv-card h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 0.5rem; }
+        .sv-card p { color: var(--gray-500); font-size: 0.9rem; }
+
+        /* DIFERENCIAIS */
+        .diff { padding: 6rem 2rem; background: var(--dark); }
+        .diff-inner { max-width: 1200px; margin: 0 auto; }
+        .diff .section-header h2 { color: var(--white); }
+        .diff .section-header p { color: rgba(255,255,255,0.6); }
+        .diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .diff-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.3s; }
+        .diff-item:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.3); }
+        .diff-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .diff-item h3 { color: var(--white); font-size: 1rem; margin-bottom: 0.5rem; }
+        .diff-item p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+        /* DEPOIMENTOS */
+        .depoimentos { padding: 6rem 2rem; background: var(--gray-50); }
+        .dep-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .dep-card { background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 15px rgba(0,0,0,0.04); border: 1px solid var(--gray-100); }
+        .dep-stars { color: var(--yellow); margin-bottom: 1rem; }
+        .dep-card p { color: var(--gray-500); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.7; font-style: italic; }
+        .dep-footer { display: flex; align-items: center; gap: 0.75rem; }
+        .dep-avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--blue); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; }
+        .dep-name { font-weight: 700; color: var(--dark); font-size: 0.9rem; }
+        .dep-src { color: var(--gray-500); font-size: 0.8rem; }
+
+        /* CTA */
+        .cta { padding: 6rem 2rem; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); text-align: center; }
+        .cta h2 { font-size: 2.5rem; color: var(--white); margin-bottom: 1rem; }
+        .cta p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-phone { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--white); display: block; margin-bottom: 2rem; }
+        .cta-info { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 2rem; }
+
+        /* MAPA */
+        .mapa { padding: 4rem 2rem; background: var(--white); }
+        .mapa-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .mapa-text h2 { font-size: 2rem; color: var(--dark); margin-bottom: 1rem; }
+        .mapa-text p { color: var(--gray-500); margin-bottom: 0.5rem; }
+        .mapa-text strong { color: var(--dark); }
+        .mapa-embed { border-radius: 16px; overflow: hidden; height: 350px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; }
+        .mapa-embed iframe { width: 100%; height: 100%; border: none; }
+
+        /* FOOTER */
+        .footer { background: var(--dark); color: rgba(255,255,255,0.5); padding: 2rem; text-align: center; }
+        .footer p { font-size: 0.85rem; }
+
+        /* FLOAT */
+        .float-btn { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; width: 56px; height: 56px; background: var(--green); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(16,185,129,0.4); transition: transform 0.3s; }
+        .float-btn:hover { transform: scale(1.08); }
+        .float-btn svg { width: 28px; height: 28px; fill: white; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: fixed; top: 0; right: 0; width: 280px; height: 100vh; background: var(--dark); flex-direction: column; padding: 5rem 2rem; gap: 1.5rem; }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hero-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-card { display: none; }
+            .servicos-grid { grid-template-columns: 1fr; }
+            .diff-grid { grid-template-columns: 1fr 1fr; }
+            .dep-grid { grid-template-columns: 1fr; }
+            .mapa-inner { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo"><span>CM</span> Oficina</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#servicos">Serviços</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#depoimentos">Avaliações</a>
+                <a href="#contato" class="nav-cta">Agendar</a>
+            </div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"><img src="images/hero.jpg" alt="CM Oficina Mecânica"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="tag"><span class="dot"></span> Oficina aberta - Seg a Qua</div>
+                <h1>Mecânica de <span>precisão</span> na Trindade</h1>
+                <p>Preço justo, ferramental de ponta e diagnóstico honesto. Sem troca de peças desnecessárias, sem enrolação.</p>
+                <div class="hero-btns">
+                    <a href="tel:4832331020" class="btn-blue">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        (48) 3233-1020
+                    </a>
+                    <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+                </div>
+            </div>
+            <div class="hero-card fade-in">
+                <h3>&#128200; CM Oficina em Números</h3>
+                <div class="hero-card-stat">
+                    <span class="label">Avaliações Google</span>
+                    <span class="value highlight">161+</span>
+                </div>
+                <div class="hero-card-stat">
+                    <span class="label">Nota média</span>
+                    <span class="value highlight">&#9733; 4.8</span>
+                </div>
+                <div class="hero-card-stat">
+                    <span class="label">Atendimento</span>
+                    <span class="value">Seg - Qua</span>
+                </div>
+                <div class="hero-card-stat">
+                    <span class="label">Horário</span>
+                    <span class="value">8h - 18h</span>
+                </div>
+                <div class="hero-card-stat">
+                    <span class="label">Especialidade</span>
+                    <span class="value">Multimarcas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICOS -->
+    <section class="servicos" id="servicos">
+        <div class="servicos-inner">
+            <div class="section-header fade-in">
+                <span class="section-tag">Serviços</span>
+                <h2>Manutenção completa e especializada</h2>
+                <p>Equipamentos de última geração para diagnóstico e reparo preciso do seu veículo.</p>
+            </div>
+            <div class="servicos-grid">
+                <div class="sv-card fade-in">
+                    <img src="images/diagnostico.jpg" alt="Diagnóstico">
+                    <div class="sv-card-body">
+                        <h3>Diagnóstico Computadorizado</h3>
+                        <p>Scanner avançado para identificar falhas com precisão. Sem adivinhação, sem gasto desnecessário.</p>
+                    </div>
+                </div>
+                <div class="sv-card fade-in">
+                    <img src="images/motor.jpg" alt="Motor">
+                    <div class="sv-card-body">
+                        <h3>Mecânica de Motor</h3>
+                        <p>Retífica, troca de correia, junta do cabeçote e todo tipo de reparo no motor do seu veículo.</p>
+                    </div>
+                </div>
+                <div class="sv-card fade-in">
+                    <img src="images/alinhamento.jpg" alt="Alinhamento">
+                    <div class="sv-card-body">
+                        <h3>Suspensão e Alinhamento</h3>
+                        <p>Alinhamento, balanceamento, troca de amortecedores e componentes de suspensão.</p>
+                    </div>
+                </div>
+                <div class="sv-card fade-in">
+                    <img src="images/equipe.jpg" alt="Elétrica">
+                    <div class="sv-card-body">
+                        <h3>Elétrica Automotiva</h3>
+                        <p>Reparo de alternador, motor de partida, sistema de iluminação e fiação completa.</p>
+                    </div>
+                </div>
+                <div class="sv-card fade-in">
+                    <img src="images/pecas.jpg" alt="Peças">
+                    <div class="sv-card-body">
+                        <h3>Troca de Peças</h3>
+                        <p>Peças de qualidade comprovada. Só trocamos o que realmente precisa ser trocado.</p>
+                    </div>
+                </div>
+                <div class="sv-card fade-in">
+                    <img src="images/hero.jpg" alt="Revisão">
+                    <div class="sv-card-body">
+                        <h3>Revisão Preventiva</h3>
+                        <p>Check-up completo do veículo para evitar surpresas na estrada. Troca de óleo e filtros inclusos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="diff" id="diferenciais">
+        <div class="diff-inner">
+            <div class="section-header fade-in">
+                <span class="section-tag" style="background:rgba(37,99,235,0.2);color:#60A5FA;">Diferenciais</span>
+                <h2>Por que escolher a CM Oficina?</h2>
+                <p>Nossos clientes voltam porque sabem que podem confiar.</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-item fade-in">
+                    <div class="diff-icon">&#128295;</div>
+                    <h3>Ferramental de Ponta</h3>
+                    <p>Equipamentos modernos para diagnóstico e reparo de alta precisão.</p>
+                </div>
+                <div class="diff-item fade-in">
+                    <div class="diff-icon">&#128176;</div>
+                    <h3>Preço Justo</h3>
+                    <p>Orçamento transparente. Você aprova antes de qualquer serviço começar.</p>
+                </div>
+                <div class="diff-item fade-in">
+                    <div class="diff-icon">&#9989;</div>
+                    <h3>Sem Enrolação</h3>
+                    <p>Não trocamos peças desnecessárias. Foco na causa raiz do problema.</p>
+                </div>
+                <div class="diff-item fade-in">
+                    <div class="diff-icon">&#128170;</div>
+                    <h3>Garantia Total</h3>
+                    <p>Todo serviço realizado tem garantia. Sua confiança é nosso compromisso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="section-header fade-in">
+            <span class="section-tag">Avaliações</span>
+            <h2>O que dizem nossos clientes</h2>
+            <p>161+ avaliações reais no Google comprovam nossa qualidade</p>
+        </div>
+        <div class="dep-grid">
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Preço justo e serviço de excelente qualidade. Ferramental de ponta e equipe muito profissional. Super recomendo!"</p>
+                <div class="dep-footer">
+                    <div class="dep-avatar">P</div>
+                    <div><div class="dep-name">Paulo R.</div><div class="dep-src">Google Reviews</div></div>
+                </div>
+            </div>
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Não colocam peças desnecessárias e focam em resolver a causa real do problema. Honestidade rara nesse mercado."</p>
+                <div class="dep-footer">
+                    <div class="dep-avatar">L</div>
+                    <div><div class="dep-name">Luciana M.</div><div class="dep-src">Google Reviews</div></div>
+                </div>
+            </div>
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Levei meu carro com um barulho estranho e eles acharam o problema rapidinho. Diagnóstico certeiro e reparo rápido. Voltarei sempre!"</p>
+                <div class="dep-footer">
+                    <div class="dep-avatar">R</div>
+                    <div><div class="dep-name">Ricardo T.</div><div class="dep-src">Google Reviews</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA + MAPA -->
+    <section class="cta" id="contato">
+        <h2 class="fade-in">Precisa de um mecânico de confiança?</h2>
+        <p class="fade-in">Agende seu serviço agora. Orçamento sem compromisso e diagnóstico preciso.</p>
+        <a href="tel:4832331020" class="cta-phone fade-in">(48) 3233-1020</a>
+        <a href="tel:4832331020" class="btn-blue fade-in" style="display:inline-flex;background:var(--white);color:var(--blue);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ligar Agora
+        </a>
+        <p class="cta-info fade-in">
+            R. Profa. Enoé Schutel, 57 - Trindade, Florianópolis/SC<br>
+            Seg - Qua: 8h-12h / 13h30-18h
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2024 CM Oficina Mecânica. Trindade, Florianópolis/SC. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- FLOAT -->
+    <a href="tel:4832331020" class="float-btn" aria-label="Ligar">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); });
+        document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('active'); });
+        const obs = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}); }, {threshold:0.1});
+        document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
